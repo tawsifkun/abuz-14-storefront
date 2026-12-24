@@ -1,4 +1,4 @@
-FROM node:24.22.2-bookworm-slim
+FROM node:26.15.1-bookworm-slim
 ENV NODE_ENV=production ABUZ14_HOST=0.0.0.0
 WORKDIR /app
 COPY --chown=node:node package.json server.mjs catalog.json ./
