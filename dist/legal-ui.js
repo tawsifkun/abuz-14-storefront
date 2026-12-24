@@ -1,0 +1,2 @@
+// Preserve old links while using server-rendered policy pages.
+(() => {const paths={privacy:'privacy-policy',terms:'terms-conditions',refunds:'refund-policy',cancellations:'cancellation-policy',delivery:'delivery-policy',contact:'contact-us',about:'about-us'};function redirect(){const key=location.hash.match(/^#legal\/([a-z]+)$/)?.[1];if(paths[key])location.replace('/'+paths[key])}window.addEventListener('hashchange',redirect);redirect()})();

@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Contact Us | Abu’z 14</title>
+  <link rel="stylesheet" href="/storefront.css">
+</head>
+<body class="information-page contact-page">
+  <a class="skip-link" href="#pageContent">Skip to content</a>
+  <header class="information-header">
+    <a href="/#home" aria-label="Abu’z 14 home"><img src="/assets/logo-small.png" width="88" height="66" alt="Abu’z 14"></a>
+    <a href="/#shop">Back to the collection</a>
+  </header>
+  <main id="pageContent">
+    <h1>Contact Us</h1>
+    <section id="contactPanel" aria-labelledby="contactHeading">
+      <h2 id="contactHeading">Need a hand?</h2>
+      <p>For flower availability, delivery questions or a custom gift, message us on <a href="https://wa.me/8801612209318">WhatsApp</a> or send a note below.</p>
+      <form data-contact>
+        <p class="contact-help">Leave an email or phone number so the shop can reply. Messages are saved for the owner in the Admin dashboard.</p>
+        <label>Your name<input name="name" autocomplete="name" maxlength="100" required></label>
+        <label>Email<input name="email" type="email" autocomplete="email" maxlength="100"></label>
+        <label>Phone<input name="phone" type="tel" autocomplete="tel" placeholder="01XXXXXXXXX"></label>
+        <label>How can we help?<textarea name="message" minlength="10" maxlength="2000" required></textarea></label>
+        <div class="contact-honeypot" data-honeypot="true" aria-hidden="true"><label>Leave empty<input class="bot-website" name="website" tabindex="-1" autocomplete="off"></label></div>
+        <button class="btn" type="submit">Send message</button>
+        <p class="contact-status" role="status" aria-live="polite"></p>
+      </form>
+    </section>
+    <section>
+      <h2>Other ways to reach us</h2>
+      <p><a href="https://wa.me/8801612209318">Message on WhatsApp</a> · <a href="tel:+8801612209318">Call +880 1612-209318</a></p>
+      <p>Shop email: [OWNER TO PROVIDE BUSINESS EMAIL]<br>Shop address or service area: [OWNER TO PROVIDE]<br>Support hours: [OWNER TO PROVIDE]</p>
+    </section>
+    <p class="notice"><strong>Before launch:</strong> The owner must confirm the WhatsApp number and replace the missing business details above.</p>
+  </main>
+  <footer>
+    <a href="/privacy-policy">Privacy Policy</a><a href="/terms-conditions">Terms</a><a href="/refund-policy">Refunds</a><a href="/cancellation-policy">Cancellations</a><a href="/delivery-policy">Delivery</a><a href="/contact-us" aria-current="page">Contact</a><a href="/about-us">About</a>
+  </footer>
+  <script src="/protection-ui.js"></script>
+  <script>
+    const contactForm=document.querySelector('form[data-contact]');
+    contactForm.addEventListener('submit',async event=>{
+      event.preventDefault();
+      const button=contactForm.querySelector('button[type=submit]');
+      const status=contactForm.querySelector('[role=status]');
+      const values=Object.fromEntries(new FormData(contactForm));
+      if(!values.email?.trim()&&!values.phone?.trim()){
+        status.textContent='Add an email or phone number so the shop can reply.';
+        contactForm.querySelector('[name=email]').focus();
+        return;
+      }
+      button.disabled=true;button.setAttribute('aria-busy','true');status.textContent='Sending…';
+      try{
+        const response=await fetch('/api/contact',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(values),signal:AbortSignal.timeout(15000)});
+        let result={};try{result=await response.json()}catch{}
+        if(!response.ok)throw Error(result.error||'The shop could not save your message. Please try again.');
+        contactForm.reset();
+        status.textContent='Your message is saved for the shop. For urgent questions, contact us on WhatsApp.';
+      }catch(error){
+        status.textContent=error.name==='TimeoutError'||error.name==='TypeError'?'Connection problem. Check your internet and try again.':error.message;
+      }finally{button.disabled=false;button.removeAttribute('aria-busy')}
+    });
+  </script>
+</body>
+</html>

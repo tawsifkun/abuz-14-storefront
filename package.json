@@ -1,0 +1,19 @@
+{
+  "name": "abuz14-shop",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=24.13.0 <25"
+  },
+  "scripts": {
+    "start": "node --env-file-if-exists=.env server.mjs",
+    "migrate": "node --env-file-if-exists=.env scripts/migrate.mjs",
+    "admin:create": "node --env-file-if-exists=.env scripts/create-admin.mjs",
+    "backup": "node --env-file-if-exists=.env scripts/backup.mjs",
+    "test": "node --test tests/*.test.mjs",
+    "build": "node scripts/build.mjs",
+    "check:release": "node scripts/release-check.mjs",
+    "backup:verify": "node --env-file-if-exists=.env scripts/verify-backup.mjs",
+    "monitor": "node --env-file-if-exists=.env scripts/monitor.mjs"
+  }
+}

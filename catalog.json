@@ -1,0 +1,162 @@
+[
+  {
+    "id": 1,
+    "name": "Birthday Balloon Bloom",
+    "price": 2500,
+    "cat": "Gifts",
+    "available": true,
+    "stock": null,
+    "description": "A white balloon and floral gift arrangement for a birthday surprise. Tell us the recipient’s name and the message you would like to add.",
+    "image": "/assets/product-01.png"
+  },
+  {
+    "id": 2,
+    "name": "Ruby & Gold",
+    "price": 1700,
+    "cat": "Roses",
+    "available": true,
+    "stock": null,
+    "description": "Red roses and gold wrapped chocolates, brought together in a rich burgundy bouquet. A sweet gesture for a special person.",
+    "image": "/assets/product-02.png"
+  },
+  {
+    "id": 3,
+    "name": "Scarlet Rose Garden",
+    "price": 980,
+    "cat": "Roses",
+    "available": true,
+    "stock": null,
+    "description": "A vibrant red rose bouquet framed by delicate white flowers and dark wrapping with gold accents.",
+    "image": "/assets/product-03.png"
+  },
+  {
+    "id": 4,
+    "name": "Golden Sunflower",
+    "price": 300,
+    "cat": "Sunflowers",
+    "available": true,
+    "stock": null,
+    "description": "A sunny single sunflower in midnight blue wrapping. A small gesture with a cheerful touch.",
+    "image": "/assets/product-04.png"
+  },
+  {
+    "id": 5,
+    "name": "Lily in Midnight Blue",
+    "price": 1500,
+    "cat": "Bouquets",
+    "available": true,
+    "stock": null,
+    "description": "White lilies and delicate filler flowers, finished with midnight blue and gold wrapping.",
+    "image": "/assets/product-05.png"
+  },
+  {
+    "id": 6,
+    "name": "Blush Peony",
+    "price": 300,
+    "cat": "Bouquets",
+    "available": true,
+    "stock": null,
+    "description": "A delicate pink flower bouquet in soft blush wrapping, tied with a pale ribbon.",
+    "image": "/assets/product-06.png"
+  },
+  {
+    "id": 7,
+    "name": "Peach Garden Bouquet",
+    "price": 1200,
+    "cat": "Bouquets",
+    "available": true,
+    "stock": null,
+    "description": "Peach and pink blooms gathered into a soft, romantic bouquet.",
+    "image": "/assets/product-07.png"
+  },
+  {
+    "id": 8,
+    "name": "Classic Red Roses",
+    "price": 1500,
+    "cat": "Roses",
+    "available": true,
+    "stock": null,
+    "description": "Deep red roses with delicate white flowers in classic white wrapping.",
+    "image": "/assets/product-08.png"
+  },
+  {
+    "id": 9,
+    "name": "Grand Red Rose Bouquet",
+    "price": 2000,
+    "cat": "Roses",
+    "available": true,
+    "stock": null,
+    "description": "A red rose arrangement in dark and gold wrapping, framed with delicate white filler flowers.",
+    "image": "/assets/product-09.png"
+  },
+  {
+    "id": 10,
+    "name": "Pink Lily & Rose",
+    "price": 1500,
+    "cat": "Bouquets",
+    "available": true,
+    "stock": null,
+    "description": "A soft pink wrapped bouquet featuring white lilies and pastel roses.",
+    "image": "/assets/product-10.png"
+  },
+  {
+    "id": 11,
+    "name": "Sunflower & Baby’s Breath",
+    "price": 900,
+    "cat": "Sunflowers",
+    "available": true,
+    "stock": null,
+    "description": "A cheerful sunflower arrangement with white filler flowers and warm brown wrapping.",
+    "image": "/assets/product-11.png"
+  },
+  {
+    "id": 12,
+    "name": "Sunshine & Lilies",
+    "price": 1500,
+    "cat": "Gifts",
+    "available": true,
+    "stock": null,
+    "description": "A floral gift arrangement in a purple and sunshine yellow palette. Contact us to confirm which pieces are included.",
+    "image": "/assets/product-12.png"
+  },
+  {
+    "id": 13,
+    "name": "Blush Rose Bouquet",
+    "price": 950,
+    "cat": "Bouquets",
+    "available": true,
+    "stock": null,
+    "description": "Yellow and purple blooms in a softly wrapped bouquet with a deep purple ribbon.",
+    "image": "/assets/product-13.png"
+  },
+  {
+    "id": 14,
+    "name": "Pink Rose Cloud",
+    "price": 2000,
+    "cat": "Roses",
+    "available": true,
+    "stock": null,
+    "description": "Pink roses and pale filler flowers in airy white wrapping.",
+    "image": "/assets/product-14.png"
+  },
+  {
+    "id": 15,
+    "name": "Heart of Roses",
+    "price": 3000,
+    "cat": "Roses",
+    "available": true,
+    "stock": null,
+    "description": "A dramatic heart shaped red rose bouquet in dark wrapping.",
+    "image": "/assets/product-15.png"
+  },
+  {
+    "id": 16,
+    "name": "Blue & White Gift Set",
+    "price": 4200,
+    "cat": "Gifts",
+    "available": true,
+    "stock": null,
+    "description": "A coordinated blue and white floral and cake gift set. Contact us to confirm personalization and cake details.",
+    "image": "/assets/product-16.png"
+  }
+]

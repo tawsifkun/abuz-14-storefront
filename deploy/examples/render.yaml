@@ -1,0 +1,72 @@
+# Do not apply until owner approves paid services and repository/domain are confirmed.
+services:
+  - type: web
+    name: abuz14-production
+    runtime: node
+    plan: starter
+    branch: main
+    autoDeployTrigger: checksPass
+    numInstances: 1
+    buildCommand: npm run check:release && npm run build && npm test
+    startCommand: npm start
+    healthCheckPath: /api/health
+    disk:
+      name: abuz14-production-data
+      mountPath: /var/data
+      sizeGB: 1
+    envVars:
+      - key: NODE_VERSION
+        value: 24.22.2
+      - key: NODE_ENV
+        value: production
+      - key: ABUZ14_ENV
+        value: production
+      - key: ABUZ14_HOST
+        value: 0.0.0.0
+      - key: ABUZ14_ORIGIN
+        sync: false
+      - key: ABUZ14_DB
+        value: /var/data/shop.sqlite
+      - key: ABUZ14_BACKUPS
+        value: /var/data/backups
+      - key: SSLCOMMERZ_ENABLED
+        value: 'false'
+      - key: SSLCOMMERZ_LIVE_APPROVED
+        value: 'false'
+      - key: TURNSTILE_ENABLED
+        value: 'false'
+  - type: web
+    name: abuz14-staging
+    runtime: node
+    plan: starter
+    branch: staging
+    autoDeployTrigger: checksPass
+    numInstances: 1
+    buildCommand: npm run check:release && npm run build && npm test
+    startCommand: npm start
+    healthCheckPath: /api/health
+    disk:
+      name: abuz14-staging-data
+      mountPath: /var/data
+      sizeGB: 1
+    envVars:
+      - key: NODE_VERSION
+        value: 24.22.2
+      - key: NODE_ENV
+        value: production
+      - key: ABUZ14_ENV
+        value: staging
+      - key: ABUZ14_HOST
+        value: 0.0.0.0
+      - key: ABUZ14_ORIGIN
+        sync: false
+      - key: ABUZ14_DB
+        value: /var/data/shop.sqlite
+      - key: ABUZ14_BACKUPS
+        value: /var/data/backups
+      - key: SSLCOMMERZ_ENABLED
+        value: 'false'
+      - key: SSLCOMMERZ_LIVE_APPROVED
+        value: 'false'
+      - key: TURNSTILE_ENABLED
+        value: 'false'

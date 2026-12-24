@@ -1,0 +1,14 @@
+.git
+.github
+.env
+.env.*
+!.env.example
+data
+backups
+shop-data.json
+node_modules
+*.sqlite*
+*.db*
+*.pem
+*.key
+*.log

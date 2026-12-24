@@ -1,0 +1,27 @@
+name: Shop CI
+on:
+  pull_request:
+    branches: [main, staging]
+  push:
+    branches: [main, staging]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: shop-ci-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  verify:
+    name: Build, security and tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .node-version
+      - run: npm run check:release
+      - run: npm run build
+      - run: npm test

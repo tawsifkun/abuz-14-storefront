@@ -1,0 +1,47 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs/promises';
+import os from 'node:os';
+import path from 'node:path';
+import {randomBytes,randomUUID} from 'node:crypto';
+import {createShopServer} from '../server.mjs';
+import {createAdmin} from '../lib/auth.mjs';
+import {createOrder} from '../lib/shop.mjs';
+test('owner dashboard CRUD, reports, images, export and server permissions',async t=>{
+ const dir=await fs.mkdtemp(path.join(os.tmpdir(),'abuz-admin-'));
+ const app=createShopServer({dbPath:path.join(dir,'db.sqlite'),backups:false});const address=await app.start(0);
+ t.after(async()=>{await app.close();await fs.rm(dir,{recursive:true,force:true})});
+ let cookie='';
+ const call=async(route,method='GET',data,authorized=true)=>{
+  const res=await fetch('http://127.0.0.1:'+address.port+route,{method,headers:{'Content-Type':'application/json','X-Requested-With':'abuz14',...(authorized?{Cookie:cookie}:{})},body:data===undefined?undefined:JSON.stringify(data)});
+  const body=res.headers.get('content-type')?.includes('json')?await res.json():await res.text();return {status:res.status,body,cookie:res.headers.get('set-cookie')};
+ };
+ for(const [route,method] of [['catalog','GET'],['overview','GET'],['orders','GET'],['export','GET'],['audit','GET'],['categories','POST'],['categories','PATCH'],['categories','DELETE'],['images','POST'],['images','PATCH'],['images','DELETE'],['product','POST'],['product','DELETE'],['coupons','DELETE']])assert.equal((await call('/api/admin/'+route,method,method==='GET'?undefined:{},false)).status,401,route);
+ const pass=randomBytes(24).toString('hex');createAdmin(app.db,'owner',pass);
+ const login=await call('/api/auth/login','POST',{username:'owner',password:pass});cookie=login.cookie.split(';')[0];
+ assert.equal((await call('/api/admin/overview')).body.orders,0);
+ const cat=await call('/api/admin/categories','POST',{name:'Test category'});assert.equal(cat.status,200);
+ const product=await call('/api/admin/product','POST',{name:'Test flower',categoryId:cat.body.id,description:'Real description test fixture',price:99,stock:2});assert.equal(product.status,200);
+ const id=product.body.id;
+ assert.equal((await call('/api/admin/product','PATCH',{id,name:'Edited flower',description:'Updated description',price:120,stock:1})).status,200);
+ const png=await fs.readFile(new URL('../assets/product-01.png',import.meta.url));
+ const upload=await call('/api/admin/images','POST',{productId:id,alt:'Test photo',data:png.toString('base64')});assert.equal(upload.status,200);
+ assert.equal((await call('/api/admin/images','PATCH',{id:upload.body.id,cover:true,alt:'Cover'})).status,200);
+ assert.equal((await call('/api/admin/images','POST',{productId:id,data:Buffer.from('<svg onload="alert(1)">').toString('base64')})).status,400);
+ assert.equal((await call('/api/admin/categories','DELETE',{id:cat.body.id})).status,409);
+ const order=createOrder(app.db,{items:[{id:1,qty:1}],customer:{name:'=EXAMPLE',phone:'01700000000',address:'Isolated test address'},paymentMethod:'confirm-with-shop'},randomUUID(),randomBytes(32).toString('hex')).order;
+ assert.equal((await call('/api/admin/overview')).body.sales,2500);
+ assert.equal((await call('/api/admin/overview')).body.revenue,0);
+ assert.equal((await call('/api/admin/orders/'+order.id,'PATCH',{deliveryStatus:'processing'})).body.deliveryStatus,'processing');
+ assert.equal((await call('/api/admin/orders?delivery=processing&q=EXAMPLE')).body.total,1);
+ assert.equal((await call('/api/admin/orders/'+order.id,'PATCH',{paymentStatus:'paid',reference:'ISOLATED-TEST-ONLY'})).status,200);
+ const summary=(await call('/api/admin/overview')).body;
+ assert.equal(summary.revenue,2500);assert.equal(summary.daily[0].sales,2500);assert.equal(summary.monthly[0].revenue,2500);
+ const exported=await call('/api/admin/export');assert.equal(exported.status,200);assert.ok(exported.body.includes("'=EXAMPLE"));
+
+ assert.equal((await call('/api/admin/product','DELETE',{id})).status,200);
+ assert.equal((await call('/api/catalog')).body.products.some(p=>p.id===id),false);
+ assert.equal((await call('/api/admin/images','DELETE',{id:upload.body.id})).status,200);
+ assert.ok((await call('/api/admin/audit')).body.events.some(e=>e.action==='product.delete'));
+ assert.throws(()=>app.db.exec('DELETE FROM admin_audit'));
+});

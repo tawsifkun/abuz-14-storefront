@@ -1,0 +1,26 @@
+# Private configuration and credentials
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+credentials*.json
+*service-account*.json
+# Customer data and backups
+data/
+backups/
+shop-data.json
+*.sqlite
+*.sqlite-*
+*.db
+*.db-*
+# Local tools and reports
+node_modules/
+coverage/
+playwright-report/
+test-results/
+*.log
+.DS_Store
+.tmp/

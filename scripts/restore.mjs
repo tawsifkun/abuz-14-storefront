@@ -1,0 +1,15 @@
+import {DatabaseSync,backup} from 'node:sqlite';
+import path from 'node:path';
+import fs from 'node:fs/promises';
+import {root} from '../lib/database.mjs';
+if(process.argv[2]!=='--confirm-server-stopped'||!process.argv[3])throw Error('Stop the shop server, then run: node scripts/restore.mjs --confirm-server-stopped PATH_TO_BACKUP');
+const source=new DatabaseSync(path.resolve(process.argv[3]),{readOnly:true});
+const destination=path.resolve(root,process.env.ABUZ14_DB||'data/shop.sqlite');
+if(source.prepare('PRAGMA integrity_check').get().integrity_check!=='ok')throw Error('Backup failed integrity validation');
+await fs.mkdir(path.dirname(destination),{recursive:true,mode:0o700});
+const temp=destination+'.restore';await backup(source,temp);source.close();await fs.chmod(temp,0o600);
+const exists=await fs.stat(destination).catch(()=>null);
+if(exists)await fs.copyFile(destination,destination+'.pre-restore-'+Date.now());
+await fs.rename(temp,destination);
+for(const suffix of ['-wal','-shm'])await fs.rm(destination+suffix,{force:true});
+console.log('Backup restored. Restart the server.');
